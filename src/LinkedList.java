@@ -70,12 +70,10 @@ public class LinkedList {
     }
     // remove first node
     public int removeFirst(){
-
         if(size==0){
             System.out.println("ll is empty");
             return Integer.MIN_VALUE;
         }
-
         int val=head.data;
         if(size==1){
             head=tail=null;
