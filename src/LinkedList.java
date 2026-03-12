@@ -117,6 +117,32 @@ public class LinkedList {
         return helper(head,key);
     }
 
+    public void reverse(){
+        Node prev=null;
+        Node curr=tail=head;
+        Node next;
+        while(curr!=null){
+            next=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=next;
+        }
+        head=prev;
+    }
+//   public void deleteNode(int n){
+//        int size=0;
+//        Node temp=head;
+//        while(temp!=null){
+//             temp=temp.next;
+//             size++;
+//        }
+//        if(n==size){
+//            head=head.next;
+//        }
+//        int i=1;
+//        int itofind=size-n;
+//
+//   }
     public static void main(String[] args) {
         LinkedList ll=new LinkedList();
         ll.addfirst(2);
@@ -127,9 +153,8 @@ public class LinkedList {
         ll.print();
         ll.removeFirst();
         ll.print();
-        System.out.println(ll.search(4));
-        System.out.println(ll.search(9));
-        System.out.println(ll.recursive(5));
-        System.out.println(ll.recursive(10));
+        ll.reverse();
+        ll.print();
+
     }
 }
